@@ -12,7 +12,20 @@
           "package_name": "com.bcreations.app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "1045526313923-4cdt4ieut7uju7reh45am1vep3dpdmr1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.bcreations.app",
+            "certificate_hash": "8fc278011004330ac0e5dc699b942202b49142cf"
+          }
+        },
+        {
+          "client_id": "1045526313923-9j3qo9lh7lniio93lrjmpgru448ktc9a.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyA3Knh8YewEb-QSuDk0sEtVBEjqLOeK1J4"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1045526313923-9j3qo9lh7lniio93lrjmpgru448ktc9a.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

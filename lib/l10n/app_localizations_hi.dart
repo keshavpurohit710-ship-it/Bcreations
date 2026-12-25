@@ -1305,4 +1305,101 @@ class SHi extends S {
 
   @override
   String get reportFailed => 'नहीं भेज पाए। इंटरनेट देखें और फिर कोशिश करें।';
+
+  @override
+  String get tryAgain => 'फिर कोशिश करें';
+
+  @override
+  String get settingsBackup => 'बैकअप';
+
+  @override
+  String get backupOffHint =>
+      'अभी आपका हिसाब सिर्फ़ इसी फ़ोन पर है। बैकअप चालू करें तो रोज़ एक कॉपी आपकी गूगल ड्राइव में सेव होगी, फ़ोटो के साथ। फ़ोन खो जाए या बदल जाए, तो सब वापस मिल जाएगा।';
+
+  @override
+  String get backupTurnOn => 'गूगल ड्राइव में बैकअप चालू करें';
+
+  @override
+  String get backupNow => 'अभी बैकअप लें';
+
+  @override
+  String backupLast(String when) {
+    return 'पिछला बैकअप: $when';
+  }
+
+  @override
+  String get backupNever => 'अभी तक कोई बैकअप नहीं';
+
+  @override
+  String backupAccount(String email) {
+    return '$email में सेव होता है';
+  }
+
+  @override
+  String get backupDone => 'बैकअप गूगल ड्राइव में सेव हो गया';
+
+  @override
+  String get backupFailed =>
+      'गूगल ड्राइव तक नहीं पहुँच पाए। इंटरनेट देखें और फिर कोशिश करें।';
+
+  @override
+  String get backupTurnOff => 'बैकअप बंद करें';
+
+  @override
+  String get backupTurnOffConfirm =>
+      'इस फ़ोन पर रोज़ का बैकअप बंद करें? जो बैकअप गूगल ड्राइव में हैं, वे वहीं रहेंगे।';
+
+  @override
+  String get backupCardOff => 'बैकअप चालू करें';
+
+  @override
+  String get backupCardOffHint => 'आपका हिसाब सिर्फ़ इसी फ़ोन पर है';
+
+  @override
+  String backupCardStale(int days) {
+    return '$days दिन से बैकअप नहीं हुआ';
+  }
+
+  @override
+  String get backupCardStaleHint => 'अभी बैकअप लेने के लिए खोलें';
+
+  @override
+  String get restoreTitle => 'बैकअप से मेरा हिसाब वापस लाएँ';
+
+  @override
+  String get restoreHaveBackup => 'मेरे पास बैकअप है — मेरा हिसाब वापस लाएँ';
+
+  @override
+  String get restorePick => 'चुनें किस दिन का हिसाब वापस लाना है:';
+
+  @override
+  String get restoreNewest => 'सबसे नया';
+
+  @override
+  String restoreNone(String email) {
+    return '$email में कोई बैकअप नहीं मिला।';
+  }
+
+  @override
+  String restoreSummary(String name, String when, int records, int photos) {
+    return '$name · $when · $records रिकॉर्ड, $photos फ़ोटो';
+  }
+
+  @override
+  String get restoreConfirm =>
+      'इस फ़ोन पर जो कुछ है, वह इस बैकअप से बदल जाएगा। आगे बढ़ें?';
+
+  @override
+  String get restoreDo => 'वापस लाएँ';
+
+  @override
+  String get restoreDone => 'आपका हिसाब वापस आ गया';
+
+  @override
+  String get restoreBroken =>
+      'यह बैकअप पढ़ा नहीं जा सका। कुछ नहीं बदला। दूसरा बैकअप चुनें।';
+
+  @override
+  String get restoreNewer =>
+      'यह बैकअप ऐप के नए वर्ज़न से बना है। पहले ऐप अपडेट करें। कुछ नहीं बदला।';
 }

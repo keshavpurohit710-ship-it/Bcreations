@@ -750,5 +750,76 @@
   "settingsInsightsHint": "Screens, buttons, errors, and a daily copy of your records. Photos stay on the phone.",
   "settingsSendReport": "Send a report now",
   "reportSent": "Report sent. If there is no internet, it goes as soon as there is.",
-  "reportFailed": "Could not send. Check the internet and try again."
+  "reportFailed": "Could not send. Check the internet and try again.",
+  "tryAgain": "Try again",
+  "settingsBackup": "Backup",
+  "backupOffHint": "Right now your records are only on this phone. Turn on backup and a copy is saved to your Google Drive every day, with your photos. If the phone is lost or changed, you get everything back.",
+  "backupTurnOn": "Turn on backup to Google Drive",
+  "backupNow": "Back up now",
+  "backupLast": "Last backup: {when}",
+  "@backupLast": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "backupNever": "No backup yet",
+  "backupAccount": "Saved to {email}",
+  "@backupAccount": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "backupDone": "Backup saved to Google Drive",
+  "backupFailed": "Could not reach Google Drive. Check the internet and try again.",
+  "backupTurnOff": "Turn off backup",
+  "backupTurnOffConfirm": "Stop daily backups on this phone? Backups already in Google Drive stay there.",
+  "backupCardOff": "Turn on backup",
+  "backupCardOffHint": "Your records are only on this phone",
+  "backupCardStale": "{days, plural, =1{No backup for 1 day} other{No backup for {days} days}}",
+  "@backupCardStale": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "backupCardStaleHint": "Open to back up now",
+  "restoreTitle": "Bring my data back from a backup",
+  "restoreHaveBackup": "I have a backup — bring my data back",
+  "restorePick": "Choose which day to go back to:",
+  "restoreNewest": "Newest",
+  "restoreNone": "No backups found in {email}.",
+  "@restoreNone": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreSummary": "{name} · {when} · {records} records, {photos} photos",
+  "@restoreSummary": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      },
+      "records": {
+        "type": "int"
+      },
+      "photos": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreConfirm": "Everything on this phone will be replaced by this backup. Continue?",
+  "restoreDo": "Bring it back",
+  "restoreDone": "Your data is back",
+  "restoreBroken": "This backup cannot be read. Nothing was changed. Try another one.",
+  "restoreNewer": "This backup was made by a newer version of the app. Update the app first. Nothing was changed."
 }

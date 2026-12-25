@@ -1337,4 +1337,107 @@ class SEn extends S {
   @override
   String get reportFailed =>
       'Could not send. Check the internet and try again.';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get settingsBackup => 'Backup';
+
+  @override
+  String get backupOffHint =>
+      'Right now your records are only on this phone. Turn on backup and a copy is saved to your Google Drive every day, with your photos. If the phone is lost or changed, you get everything back.';
+
+  @override
+  String get backupTurnOn => 'Turn on backup to Google Drive';
+
+  @override
+  String get backupNow => 'Back up now';
+
+  @override
+  String backupLast(String when) {
+    return 'Last backup: $when';
+  }
+
+  @override
+  String get backupNever => 'No backup yet';
+
+  @override
+  String backupAccount(String email) {
+    return 'Saved to $email';
+  }
+
+  @override
+  String get backupDone => 'Backup saved to Google Drive';
+
+  @override
+  String get backupFailed =>
+      'Could not reach Google Drive. Check the internet and try again.';
+
+  @override
+  String get backupTurnOff => 'Turn off backup';
+
+  @override
+  String get backupTurnOffConfirm =>
+      'Stop daily backups on this phone? Backups already in Google Drive stay there.';
+
+  @override
+  String get backupCardOff => 'Turn on backup';
+
+  @override
+  String get backupCardOffHint => 'Your records are only on this phone';
+
+  @override
+  String backupCardStale(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'No backup for $days days',
+      one: 'No backup for 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupCardStaleHint => 'Open to back up now';
+
+  @override
+  String get restoreTitle => 'Bring my data back from a backup';
+
+  @override
+  String get restoreHaveBackup => 'I have a backup — bring my data back';
+
+  @override
+  String get restorePick => 'Choose which day to go back to:';
+
+  @override
+  String get restoreNewest => 'Newest';
+
+  @override
+  String restoreNone(String email) {
+    return 'No backups found in $email.';
+  }
+
+  @override
+  String restoreSummary(String name, String when, int records, int photos) {
+    return '$name · $when · $records records, $photos photos';
+  }
+
+  @override
+  String get restoreConfirm =>
+      'Everything on this phone will be replaced by this backup. Continue?';
+
+  @override
+  String get restoreDo => 'Bring it back';
+
+  @override
+  String get restoreDone => 'Your data is back';
+
+  @override
+  String get restoreBroken =>
+      'This backup cannot be read. Nothing was changed. Try another one.';
+
+  @override
+  String get restoreNewer =>
+      'This backup was made by a newer version of the app. Update the app first. Nothing was changed.';
 }

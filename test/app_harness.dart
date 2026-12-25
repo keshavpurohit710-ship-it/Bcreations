@@ -1,6 +1,11 @@
 // Everything a widget test needs to boot the real app: in-memory real and
 // practice shops, and a reminder scheduler that records instead of calling Android.
 
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:bcreations/app/backup/backup_store.dart';
+import 'package:bcreations/app/backup/backup_sync.dart';
 import 'package:bcreations/app/insights/insights.dart';
 import 'package:bcreations/app/insights/insights_sync.dart';
 import 'package:bcreations/app/providers.dart';
@@ -55,12 +60,68 @@ class FakeInsights with InsightRecorder {
   }
 }
 
+/// Google Drive, in memory. [email] = the account she would pick; null = she cancels.
+class FakeBackupStore implements BackupStore {
+  FakeBackupStore({this.email = 'maa@example.com'});
+  String? email;
+  bool connected = false;
+  bool online = true;
+  final files = <BackupEntry, Uint8List>{};
+  var _n = 0;
+
+  @override
+  Future<String?> connect() async {
+    if (email != null) connected = true;
+    return email;
+  }
+
+  @override
+  Future<void> disconnect() async => connected = false;
+  @override
+  Future<bool> ready() async => connected;
+
+  void _net() {
+    if (!online) throw StateError('offline');
+    if (!connected) throw StateError('not connected');
+  }
+
+  @override
+  Future<void> upload(String name, Uint8List bytes) async {
+    _net();
+    // Newer uploads sort first even when made in the same instant
+    files[BackupEntry(
+        id: 'f${_n++}',
+        name: name,
+        createdAt: DateTime(2026, 1, 1).add(Duration(seconds: _n)),
+        sizeBytes: bytes.length)] = bytes;
+  }
+
+  @override
+  Future<List<BackupEntry>> list() async {
+    _net();
+    return files.keys.toList()..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+  }
+
+  @override
+  Future<Uint8List> download(String id) async {
+    _net();
+    return files.entries.firstWhere((e) => e.key.id == id).value;
+  }
+
+  @override
+  Future<void> delete(String id) async {
+    _net();
+    files.removeWhere((k, _) => k.id == id);
+  }
+}
+
 class TestShops {
   TestShops(this.real, {this.askConsent = false}) : practice = AppDatabase(NativeDatabase.memory());
   final AppDatabase real;
   final AppDatabase practice;
   final scheduler = FakeScheduler();
   final insights = FakeInsights();
+  final backups = FakeBackupStore();
   final bool askConsent;
 
   List<Override> get overrides => [
@@ -69,6 +130,9 @@ class TestShops {
         reminderSchedulerProvider.overrideWithValue(scheduler),
         reminderSyncEnabledProvider.overrideWithValue(false),
         insightsProvider.overrideWithValue(insights),
+        backupStoreProvider.overrideWithValue(backups),
+        backupAutoEnabledProvider.overrideWithValue(false),
+        photosDirProvider.overrideWithValue(() async => Directory('${Directory.systemTemp.path}/bc_test_photos')),
         askConsentProvider.overrideWithValue(askConsent),
       ];
 }

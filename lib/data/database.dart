@@ -31,10 +31,10 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? driftDatabase(name: 'bcreations'));
 
   /// v1: release-1 tables. v2: stock checks. v3: tutorial, practice shop, reminders.
-  /// v4: insights consent and last data copy.
+  /// v4: insights consent and last data copy. v5: Drive backup account and time.
   /// Every change needs a step in onUpgrade so installed apps keep their data.
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -53,6 +53,10 @@ class AppDatabase extends _$AppDatabase {
           if (from < 4) {
             await m.addColumn(settings, settings.insightsConsent);
             await m.addColumn(settings, settings.lastSnapshotAt);
+          }
+          if (from < 5) {
+            await m.addColumn(settings, settings.backupEmail);
+            await m.addColumn(settings, settings.lastBackupAt);
           }
         },
         beforeOpen: (details) async {

@@ -7,6 +7,7 @@ import '../features/welcome/consent_screen.dart';
 import '../features/welcome/setup_screen.dart';
 import '../features/welcome/welcome_screen.dart';
 import '../l10n/app_localizations.dart';
+import 'backup/backup_sync.dart';
 import 'insights/insights_sync.dart';
 import 'providers.dart';
 import 'reminder_sync.dart';
@@ -65,7 +66,8 @@ class BcApp extends ConsumerWidget {
       // Banner and guide sit above every screen, so the prompts stay visible
       // while she fills in a form.
       builder: (context, child) => InsightsSync(
-          child: ReminderSync(
+          child: BackupSync(
+              child: ReminderSync(
         child: !practice
             ? child!
             : Column(children: [
@@ -73,7 +75,7 @@ class BcApp extends ConsumerWidget {
                 if (tutorialRunning) const TutorialCoach(),
                 Expanded(child: MediaQuery.removePadding(context: context, removeTop: true, child: child!)),
               ]),
-      )),
+      ))),
       home: home,
     );
   }

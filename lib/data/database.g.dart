@@ -226,6 +226,18 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
   late final GeneratedColumn<DateTime> lastSnapshotAt =
       GeneratedColumn<DateTime>('last_snapshot_at', aliasedName, true,
           type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _backupEmailMeta =
+      const VerificationMeta('backupEmail');
+  @override
+  late final GeneratedColumn<String> backupEmail = GeneratedColumn<String>(
+      'backup_email', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _lastBackupAtMeta =
+      const VerificationMeta('lastBackupAt');
+  @override
+  late final GeneratedColumn<DateTime> lastBackupAt = GeneratedColumn<DateTime>(
+      'last_backup_at', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
   @override
   List<GeneratedColumn> get $columns => [
         id,
@@ -256,7 +268,9 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
         notifyEnabled,
         notifyMinutes,
         insightsConsent,
-        lastSnapshotAt
+        lastSnapshotAt,
+        backupEmail,
+        lastBackupAt
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -422,6 +436,18 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
           lastSnapshotAt.isAcceptableOrUnknown(
               data['last_snapshot_at']!, _lastSnapshotAtMeta));
     }
+    if (data.containsKey('backup_email')) {
+      context.handle(
+          _backupEmailMeta,
+          backupEmail.isAcceptableOrUnknown(
+              data['backup_email']!, _backupEmailMeta));
+    }
+    if (data.containsKey('last_backup_at')) {
+      context.handle(
+          _lastBackupAtMeta,
+          lastBackupAt.isAcceptableOrUnknown(
+              data['last_backup_at']!, _lastBackupAtMeta));
+    }
     return context;
   }
 
@@ -491,6 +517,10 @@ class $SettingsTable extends Settings with TableInfo<$SettingsTable, Setting> {
           .read(DriftSqlType.bool, data['${effectivePrefix}insights_consent']),
       lastSnapshotAt: attachedDatabase.typeMapping.read(
           DriftSqlType.dateTime, data['${effectivePrefix}last_snapshot_at']),
+      backupEmail: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}backup_email']),
+      lastBackupAt: attachedDatabase.typeMapping.read(
+          DriftSqlType.dateTime, data['${effectivePrefix}last_backup_at']),
     );
   }
 
@@ -542,6 +572,12 @@ class Setting extends DataClass implements Insertable<Setting> {
 
   /// When the last automatic data copy was sent.
   final DateTime? lastSnapshotAt;
+
+  /// The Google account backups go to. null = backup not switched on.
+  final String? backupEmail;
+
+  /// When the last backup reached Drive.
+  final DateTime? lastBackupAt;
   const Setting(
       {required this.id,
       required this.createdAt,
@@ -571,7 +607,9 @@ class Setting extends DataClass implements Insertable<Setting> {
       required this.notifyEnabled,
       required this.notifyMinutes,
       this.insightsConsent,
-      this.lastSnapshotAt});
+      this.lastSnapshotAt,
+      this.backupEmail,
+      this.lastBackupAt});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -623,6 +661,12 @@ class Setting extends DataClass implements Insertable<Setting> {
     if (!nullToAbsent || lastSnapshotAt != null) {
       map['last_snapshot_at'] = Variable<DateTime>(lastSnapshotAt);
     }
+    if (!nullToAbsent || backupEmail != null) {
+      map['backup_email'] = Variable<String>(backupEmail);
+    }
+    if (!nullToAbsent || lastBackupAt != null) {
+      map['last_backup_at'] = Variable<DateTime>(lastBackupAt);
+    }
     return map;
   }
 
@@ -673,6 +717,12 @@ class Setting extends DataClass implements Insertable<Setting> {
       lastSnapshotAt: lastSnapshotAt == null && nullToAbsent
           ? const Value.absent()
           : Value(lastSnapshotAt),
+      backupEmail: backupEmail == null && nullToAbsent
+          ? const Value.absent()
+          : Value(backupEmail),
+      lastBackupAt: lastBackupAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastBackupAt),
     );
   }
 
@@ -711,6 +761,8 @@ class Setting extends DataClass implements Insertable<Setting> {
       notifyMinutes: serializer.fromJson<int>(json['notifyMinutes']),
       insightsConsent: serializer.fromJson<bool?>(json['insightsConsent']),
       lastSnapshotAt: serializer.fromJson<DateTime?>(json['lastSnapshotAt']),
+      backupEmail: serializer.fromJson<String?>(json['backupEmail']),
+      lastBackupAt: serializer.fromJson<DateTime?>(json['lastBackupAt']),
     );
   }
   @override
@@ -747,6 +799,8 @@ class Setting extends DataClass implements Insertable<Setting> {
       'notifyMinutes': serializer.toJson<int>(notifyMinutes),
       'insightsConsent': serializer.toJson<bool?>(insightsConsent),
       'lastSnapshotAt': serializer.toJson<DateTime?>(lastSnapshotAt),
+      'backupEmail': serializer.toJson<String?>(backupEmail),
+      'lastBackupAt': serializer.toJson<DateTime?>(lastBackupAt),
     };
   }
 
@@ -779,7 +833,9 @@ class Setting extends DataClass implements Insertable<Setting> {
           bool? notifyEnabled,
           int? notifyMinutes,
           Value<bool?> insightsConsent = const Value.absent(),
-          Value<DateTime?> lastSnapshotAt = const Value.absent()}) =>
+          Value<DateTime?> lastSnapshotAt = const Value.absent(),
+          Value<String?> backupEmail = const Value.absent(),
+          Value<DateTime?> lastBackupAt = const Value.absent()}) =>
       Setting(
         id: id ?? this.id,
         createdAt: createdAt ?? this.createdAt,
@@ -816,6 +872,9 @@ class Setting extends DataClass implements Insertable<Setting> {
             : this.insightsConsent,
         lastSnapshotAt:
             lastSnapshotAt.present ? lastSnapshotAt.value : this.lastSnapshotAt,
+        backupEmail: backupEmail.present ? backupEmail.value : this.backupEmail,
+        lastBackupAt:
+            lastBackupAt.present ? lastBackupAt.value : this.lastBackupAt,
       );
   Setting copyWithCompanion(SettingsCompanion data) {
     return Setting(
@@ -884,6 +943,11 @@ class Setting extends DataClass implements Insertable<Setting> {
       lastSnapshotAt: data.lastSnapshotAt.present
           ? data.lastSnapshotAt.value
           : this.lastSnapshotAt,
+      backupEmail:
+          data.backupEmail.present ? data.backupEmail.value : this.backupEmail,
+      lastBackupAt: data.lastBackupAt.present
+          ? data.lastBackupAt.value
+          : this.lastBackupAt,
     );
   }
 
@@ -918,7 +982,9 @@ class Setting extends DataClass implements Insertable<Setting> {
           ..write('notifyEnabled: $notifyEnabled, ')
           ..write('notifyMinutes: $notifyMinutes, ')
           ..write('insightsConsent: $insightsConsent, ')
-          ..write('lastSnapshotAt: $lastSnapshotAt')
+          ..write('lastSnapshotAt: $lastSnapshotAt, ')
+          ..write('backupEmail: $backupEmail, ')
+          ..write('lastBackupAt: $lastBackupAt')
           ..write(')'))
         .toString();
   }
@@ -953,7 +1019,9 @@ class Setting extends DataClass implements Insertable<Setting> {
         notifyEnabled,
         notifyMinutes,
         insightsConsent,
-        lastSnapshotAt
+        lastSnapshotAt,
+        backupEmail,
+        lastBackupAt
       ]);
   @override
   bool operator ==(Object other) =>
@@ -987,7 +1055,9 @@ class Setting extends DataClass implements Insertable<Setting> {
           other.notifyEnabled == this.notifyEnabled &&
           other.notifyMinutes == this.notifyMinutes &&
           other.insightsConsent == this.insightsConsent &&
-          other.lastSnapshotAt == this.lastSnapshotAt);
+          other.lastSnapshotAt == this.lastSnapshotAt &&
+          other.backupEmail == this.backupEmail &&
+          other.lastBackupAt == this.lastBackupAt);
 }
 
 class SettingsCompanion extends UpdateCompanion<Setting> {
@@ -1020,6 +1090,8 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
   final Value<int> notifyMinutes;
   final Value<bool?> insightsConsent;
   final Value<DateTime?> lastSnapshotAt;
+  final Value<String?> backupEmail;
+  final Value<DateTime?> lastBackupAt;
   final Value<int> rowid;
   const SettingsCompanion({
     this.id = const Value.absent(),
@@ -1051,6 +1123,8 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     this.notifyMinutes = const Value.absent(),
     this.insightsConsent = const Value.absent(),
     this.lastSnapshotAt = const Value.absent(),
+    this.backupEmail = const Value.absent(),
+    this.lastBackupAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   SettingsCompanion.insert({
@@ -1083,6 +1157,8 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     this.notifyMinutes = const Value.absent(),
     this.insightsConsent = const Value.absent(),
     this.lastSnapshotAt = const Value.absent(),
+    this.backupEmail = const Value.absent(),
+    this.lastBackupAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   static Insertable<Setting> custom({
@@ -1115,6 +1191,8 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     Expression<int>? notifyMinutes,
     Expression<bool>? insightsConsent,
     Expression<DateTime>? lastSnapshotAt,
+    Expression<String>? backupEmail,
+    Expression<DateTime>? lastBackupAt,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1150,6 +1228,8 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
       if (notifyMinutes != null) 'notify_minutes': notifyMinutes,
       if (insightsConsent != null) 'insights_consent': insightsConsent,
       if (lastSnapshotAt != null) 'last_snapshot_at': lastSnapshotAt,
+      if (backupEmail != null) 'backup_email': backupEmail,
+      if (lastBackupAt != null) 'last_backup_at': lastBackupAt,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1184,6 +1264,8 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
       Value<int>? notifyMinutes,
       Value<bool?>? insightsConsent,
       Value<DateTime?>? lastSnapshotAt,
+      Value<String?>? backupEmail,
+      Value<DateTime?>? lastBackupAt,
       Value<int>? rowid}) {
     return SettingsCompanion(
       id: id ?? this.id,
@@ -1217,6 +1299,8 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
       notifyMinutes: notifyMinutes ?? this.notifyMinutes,
       insightsConsent: insightsConsent ?? this.insightsConsent,
       lastSnapshotAt: lastSnapshotAt ?? this.lastSnapshotAt,
+      backupEmail: backupEmail ?? this.backupEmail,
+      lastBackupAt: lastBackupAt ?? this.lastBackupAt,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1313,6 +1397,12 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
     if (lastSnapshotAt.present) {
       map['last_snapshot_at'] = Variable<DateTime>(lastSnapshotAt.value);
     }
+    if (backupEmail.present) {
+      map['backup_email'] = Variable<String>(backupEmail.value);
+    }
+    if (lastBackupAt.present) {
+      map['last_backup_at'] = Variable<DateTime>(lastBackupAt.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1351,6 +1441,8 @@ class SettingsCompanion extends UpdateCompanion<Setting> {
           ..write('notifyMinutes: $notifyMinutes, ')
           ..write('insightsConsent: $insightsConsent, ')
           ..write('lastSnapshotAt: $lastSnapshotAt, ')
+          ..write('backupEmail: $backupEmail, ')
+          ..write('lastBackupAt: $lastBackupAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -9705,6 +9797,8 @@ typedef $$SettingsTableCreateCompanionBuilder = SettingsCompanion Function({
   Value<int> notifyMinutes,
   Value<bool?> insightsConsent,
   Value<DateTime?> lastSnapshotAt,
+  Value<String?> backupEmail,
+  Value<DateTime?> lastBackupAt,
   Value<int> rowid,
 });
 typedef $$SettingsTableUpdateCompanionBuilder = SettingsCompanion Function({
@@ -9737,6 +9831,8 @@ typedef $$SettingsTableUpdateCompanionBuilder = SettingsCompanion Function({
   Value<int> notifyMinutes,
   Value<bool?> insightsConsent,
   Value<DateTime?> lastSnapshotAt,
+  Value<String?> backupEmail,
+  Value<DateTime?> lastBackupAt,
   Value<int> rowid,
 });
 
@@ -9848,6 +9944,12 @@ class $$SettingsTableFilterComposer
   ColumnFilters<DateTime> get lastSnapshotAt => $composableBuilder(
       column: $table.lastSnapshotAt,
       builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get backupEmail => $composableBuilder(
+      column: $table.backupEmail, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get lastBackupAt => $composableBuilder(
+      column: $table.lastBackupAt, builder: (column) => ColumnFilters(column));
 }
 
 class $$SettingsTableOrderingComposer
@@ -9962,6 +10064,13 @@ class $$SettingsTableOrderingComposer
   ColumnOrderings<DateTime> get lastSnapshotAt => $composableBuilder(
       column: $table.lastSnapshotAt,
       builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get backupEmail => $composableBuilder(
+      column: $table.backupEmail, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get lastBackupAt => $composableBuilder(
+      column: $table.lastBackupAt,
+      builder: (column) => ColumnOrderings(column));
 }
 
 class $$SettingsTableAnnotationComposer
@@ -10059,6 +10168,12 @@ class $$SettingsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get lastSnapshotAt => $composableBuilder(
       column: $table.lastSnapshotAt, builder: (column) => column);
+
+  GeneratedColumn<String> get backupEmail => $composableBuilder(
+      column: $table.backupEmail, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get lastBackupAt => $composableBuilder(
+      column: $table.lastBackupAt, builder: (column) => column);
 }
 
 class $$SettingsTableTableManager extends RootTableManager<
@@ -10113,6 +10228,8 @@ class $$SettingsTableTableManager extends RootTableManager<
             Value<int> notifyMinutes = const Value.absent(),
             Value<bool?> insightsConsent = const Value.absent(),
             Value<DateTime?> lastSnapshotAt = const Value.absent(),
+            Value<String?> backupEmail = const Value.absent(),
+            Value<DateTime?> lastBackupAt = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               SettingsCompanion(
@@ -10145,6 +10262,8 @@ class $$SettingsTableTableManager extends RootTableManager<
             notifyMinutes: notifyMinutes,
             insightsConsent: insightsConsent,
             lastSnapshotAt: lastSnapshotAt,
+            backupEmail: backupEmail,
+            lastBackupAt: lastBackupAt,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -10177,6 +10296,8 @@ class $$SettingsTableTableManager extends RootTableManager<
             Value<int> notifyMinutes = const Value.absent(),
             Value<bool?> insightsConsent = const Value.absent(),
             Value<DateTime?> lastSnapshotAt = const Value.absent(),
+            Value<String?> backupEmail = const Value.absent(),
+            Value<DateTime?> lastBackupAt = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               SettingsCompanion.insert(
@@ -10209,6 +10330,8 @@ class $$SettingsTableTableManager extends RootTableManager<
             notifyMinutes: notifyMinutes,
             insightsConsent: insightsConsent,
             lastSnapshotAt: lastSnapshotAt,
+            backupEmail: backupEmail,
+            lastBackupAt: lastBackupAt,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0

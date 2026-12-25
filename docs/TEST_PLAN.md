@@ -35,6 +35,7 @@ There are three layers:
 | Start-up decisions and pricing model | `test/goals/requirements_test.dart` | Hindi + light theme + agreed pricing defaults; decimal quantities sold and costed exactly; delivery charge billed to the customer but not counted as item sales; retail/wholesale lists and the 30 % fallback; bulk breaks for wholesale only; cost per piece from batch time; suggested prices; price charged vs list price vs cost kept per line; line and order discounts with reason; sales channel; custom lines; UPI reference; promised vs payment-due dates; every table sync-ready; the real insights recorder keeps nothing until she agrees and never stores what she typed. **Agreed but not built yet** appear as skipped tests (supplier credit, PDF bill, Drive backup, "last charged" hint, supplier step in setup, phone contacts, repeat order, expense receipt photo) |
 | Screens, safety and help from afar | `test/goals/screens_and_insights_test.dart` | Brand-new phone opens in Hindi on light; every tab fits at 130 % text (Hindi and English); cancelling an order and "Delete all data" ask first; reset keeps language and consent; Undo bar leaves after 5 s and Undo really removes; Home cards open the right list / Money; consent screen readable in both languages; Settings switch and "Send a report now"; at most one data copy a day; leaving the app uploads, coming back is logged; tabs named and every tap tied to its screen; saves logged per shop (practice apart from real) |
 | Help from afar basics | `test/goals/insights_test.dart` | Upload batches ≤ 300; failed uploads retried; offline keeps newest 5,000; data copy has every table, split into parts, no image bytes; consent asked first, "No" records nothing, "Yes" turns everything on |
+| Nothing is lost with the phone | `test/goals/backup_test.dart` | A new phone gets back every record and photo, with dues, advances and stock value equal to the paisa; restore replaces, never mixes; damaged, cut-short, incomplete or newer-app files are refused and change nothing; older-app backups restore; first backup on turning on; about once a day by itself; no internet or signed-out fails honestly and retries; a week of backups kept; Home warns after 3 days; Settings, Home card and the "I have a backup" first-run path, tapped through |
 | Screens don't break | `test/app_smoke_test.dart` | Every tab, detail screen and form opens with sample data in English and Hindi without layout errors |
 
 Run them all:
@@ -82,6 +83,16 @@ flutter install --release
 | I.4 | Settings → Help from afar → **Send a report now** | "Report sent"; a new snapshot appears | |
 | I.5 | Switch it off, use the app | No new events arrive | |
 | I.6 | Install over the previous build (not fresh) | Data intact; asked once about help from afar | |
+
+### B0d · Backup to Google Drive (see docs/BACKUP.md)
+| # | Do this | Expect | ✅ / note |
+|---|---|---|---|
+| K.1 | Real shop started, backup off | Home shows "Turn on backup — your records are only on this phone" | |
+| K.2 | Tap it → **Turn on backup to Google Drive** → pick the Google account → Allow | "Backup saved to Google Drive"; "Last backup: today…"; the Home card is gone | |
+| K.3 | Add an item with a photo and an order; **Back up now** | "Backup saved" and the time updates | |
+| K.4 | Aeroplane mode → **Back up now** | "Could not reach Google Drive"; the old time stays | |
+| K.5 | Uninstall the app, install again, first screen → **I have a backup — bring my data back** → sign in → **Newest** → **Bring it back** | Home opens with every customer, order, amount and photo as before | |
+| K.6 | Next day, just open the app and wait a minute | "Last backup" shows today without tapping anything | |
 
 For the rest, use **Settings → Learning → Practice shop with sample data** (two months of sample activity; your real shop is untouched).
 
@@ -211,6 +222,7 @@ After automatic backup is ready, she uses the app **and** her notebook for two w
 | P26 | Records hard to find | journeys | B6.5 | 10 |
 | — | Decisions: Hindi, large text, light theme | requirements, screens_and_insights | B6 | whole session |
 | — | Decisions: decimals, delivery billed, pricing B + C + D + custom | requirements | B4 | 5 |
+| — | One phone + automatic Drive backup | backup | B0d | — |
 | — | Help from afar (consent, taps, crashes, daily copy) | insights, screens_and_insights, requirements | B0c | — |
 
 **Known differences from the plan:** pricing uses the cost of the **latest batch**, not a running average across batches (the plan said average). It follows today's material prices, which is usually what she wants when pricing. Change it if you prefer the average. The Firestore security rules are deployed but have no automated test; use checklist I.2–I.5.

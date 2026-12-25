@@ -301,7 +301,6 @@ void main() {
     test('Supplier credit "sometimes": buy now, pay the supplier later', () {},
         skip: 'R2 — recordPurchase always pays at once; there is no supplier due yet');
     test('Simple PDF bill to share on WhatsApp', () {}, skip: 'Phase 6 — not built');
-    test('Automatic Google Drive backup (before her real data goes in)', () {}, skip: 'R1 — next to build');
     test('"Last charged to this customer: ₹X" hint on order lines', () {}, skip: 'Plan §5.4 — not built');
     test('Day-one setup step "Do you owe any supplier?"', () {}, skip: 'Plan §5.5 step 5 — not built');
     test('Pick customers from phone contacts', () {}, skip: 'Plan §5.5 — not built');

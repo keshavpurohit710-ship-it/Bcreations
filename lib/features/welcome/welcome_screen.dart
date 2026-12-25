@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/format.dart';
 import '../../app/providers.dart';
+import '../settings/backup_screens.dart';
 
 class WelcomeScreen extends ConsumerStatefulWidget {
   const WelcomeScreen({super.key});
@@ -60,6 +61,11 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
           TextButton(
             onPressed: _busy ? null : () => _run(practice.skipTutorial),
             child: Text(t.welcomeSkip),
+          ),
+          // New phone, or the app was reinstalled
+          TextButton(
+            onPressed: _busy ? null : () => openRestore(context, ref),
+            child: Text(t.restoreHaveBackup),
           ),
         ]),
       ),
