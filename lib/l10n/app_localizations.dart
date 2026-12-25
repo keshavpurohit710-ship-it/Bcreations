@@ -2473,6 +2473,168 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Could not send. Check the internet and try again.'**
   String get reportFailed;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @settingsBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get settingsBackup;
+
+  /// No description provided for @backupOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Right now your records are only on this phone. Turn on backup and a copy is saved to your Google Drive every day, with your photos. If the phone is lost or changed, you get everything back.'**
+  String get backupOffHint;
+
+  /// No description provided for @backupTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on backup to Google Drive'**
+  String get backupTurnOn;
+
+  /// No description provided for @backupNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get backupNow;
+
+  /// No description provided for @backupLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup: {when}'**
+  String backupLast(String when);
+
+  /// No description provided for @backupNever.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup yet'**
+  String get backupNever;
+
+  /// No description provided for @backupAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to {email}'**
+  String backupAccount(String email);
+
+  /// No description provided for @backupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved to Google Drive'**
+  String get backupDone;
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach Google Drive. Check the internet and try again.'**
+  String get backupFailed;
+
+  /// No description provided for @backupTurnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off backup'**
+  String get backupTurnOff;
+
+  /// No description provided for @backupTurnOffConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop daily backups on this phone? Backups already in Google Drive stay there.'**
+  String get backupTurnOffConfirm;
+
+  /// No description provided for @backupCardOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on backup'**
+  String get backupCardOff;
+
+  /// No description provided for @backupCardOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your records are only on this phone'**
+  String get backupCardOffHint;
+
+  /// No description provided for @backupCardStale.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{No backup for 1 day} other{No backup for {days} days}}'**
+  String backupCardStale(int days);
+
+  /// No description provided for @backupCardStaleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open to back up now'**
+  String get backupCardStaleHint;
+
+  /// No description provided for @restoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring my data back from a backup'**
+  String get restoreTitle;
+
+  /// No description provided for @restoreHaveBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'I have a backup — bring my data back'**
+  String get restoreHaveBackup;
+
+  /// No description provided for @restorePick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which day to go back to:'**
+  String get restorePick;
+
+  /// No description provided for @restoreNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get restoreNewest;
+
+  /// No description provided for @restoreNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No backups found in {email}.'**
+  String restoreNone(String email);
+
+  /// No description provided for @restoreSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {when} · {records} records, {photos} photos'**
+  String restoreSummary(String name, String when, int records, int photos);
+
+  /// No description provided for @restoreConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything on this phone will be replaced by this backup. Continue?'**
+  String get restoreConfirm;
+
+  /// No description provided for @restoreDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring it back'**
+  String get restoreDo;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is back'**
+  String get restoreDone;
+
+  /// No description provided for @restoreBroken.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup cannot be read. Nothing was changed. Try another one.'**
+  String get restoreBroken;
+
+  /// No description provided for @restoreNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup was made by a newer version of the app. Update the app first. Nothing was changed.'**
+  String get restoreNewer;
 }
 
 class _SDelegate extends LocalizationsDelegate<S> {

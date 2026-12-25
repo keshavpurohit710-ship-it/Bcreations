@@ -19,6 +19,7 @@ import '../items/item_form_screen.dart';
 import '../items/stock_sheets.dart';
 import '../orders/order_detail_screen.dart';
 import '../orders/order_form_screen.dart';
+import '../settings/backup_screens.dart';
 import '../settings/settings_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -54,6 +55,8 @@ class HomeScreen extends ConsumerWidget {
               _SetupCard(h),
             SectionHeader(t.homeToDo),
             ..._todo(context, ref, h, settings),
+            BackupCard(
+                onOpen: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SettingsScreen()))),
             SectionHeader(t.homeMonth),
             _MonthCard(h),
           ],

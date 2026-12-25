@@ -11,6 +11,7 @@ import '../../data/database.dart';
 import '../../data/maintenance.dart';
 import '../../domain/money.dart';
 import '../tutorial/tour_screen.dart';
+import 'backup_screens.dart';
 
 export '../../data/maintenance.dart' show loadDemo, resetDatabase;
 
@@ -190,6 +191,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           title: Text(t.tutorialTour),
           onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const FeatureTourScreen())),
         ),
+        // Her real shop only; the practice shop is never backed up
+        SectionHeader(t.settingsBackup),
+        const BackupSection(),
         SectionHeader(t.settingsHelp),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
@@ -228,6 +232,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   practiceActive: Value(settings.practiceActive),
                   insightsConsent: Value(settings.insightsConsent),
                   lastSnapshotAt: Value(settings.lastSnapshotAt),
+                  backupEmail: Value(settings.backupEmail),
+                  lastBackupAt: Value(settings.lastBackupAt),
                 ));
             if (context.mounted) Navigator.pop(context);
           },

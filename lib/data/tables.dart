@@ -104,6 +104,13 @@ class Settings extends Table with SyncColumns {
 
   /// When the last automatic data copy was sent.
   DateTimeColumn get lastSnapshotAt => dateTime().nullable()();
+
+  // --- v5: automatic backup to her Google Drive
+  /// The Google account backups go to. null = backup not switched on.
+  TextColumn get backupEmail => text().nullable()();
+
+  /// When the last backup reached Drive.
+  DateTimeColumn get lastBackupAt => dateTime().nullable()();
 }
 
 /// Quantity discounts. productId == null -> applies to every product.

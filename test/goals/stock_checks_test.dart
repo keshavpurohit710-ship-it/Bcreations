@@ -100,7 +100,7 @@ void main() {
     final parties = await db.select(db.parties).get();
     expect(parties.single.openingBalancePaise, 120000, reason: 'existing data kept');
     expect(await db.select(db.stockChecks).get(), isEmpty, reason: 'new table created');
-    expect((await db.customSelect('PRAGMA user_version').getSingle()).data.values.first, 4);
+    expect((await db.customSelect('PRAGMA user_version').getSingle()).data.values.first, 5);
     expect((await db.getSettings()).notifyMinutes, 540, reason: 'v3 settings columns added with defaults');
     await db.close();
   });
@@ -146,6 +146,7 @@ void main() {
     expect(settings.notifyMinutes, 600, reason: 'v3 data kept');
     expect(settings.insightsConsent, isNull);
     expect(settings.lastSnapshotAt, isNull);
+    expect(settings.backupEmail, isNull, reason: 'v5: backup not switched on yet');
     await db.close();
   });
 }
@@ -159,7 +160,7 @@ Future<void> _dropV3Columns(AppDatabase db) async {
 }
 
 Future<void> _dropV4Columns(AppDatabase db) async {
-  for (final c in ['insights_consent', 'last_snapshot_at']) {
+  for (final c in ['insights_consent', 'last_snapshot_at', 'backup_email', 'last_backup_at']) {
     await db.customStatement('ALTER TABLE settings DROP COLUMN $c');
   }
 }
